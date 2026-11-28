@@ -102,6 +102,56 @@ When calculating Big O, you drop constants and lower-order terms. For example, i
 > - **O(2^N) Exponential:** The runtime doubles with every single addition to the input.  
 > *Examples:* Unoptimized branching recursion (like naive Fibonacci), generating all subsets of a set.
 
+# **Recursion**
+
+Recursion is a programming technique in which a function calls itself to solve a problem by breaking it into smaller subproblems. Each recursive call works towards a stopping condition, and the results can be combined to obtain the final solution.
+
+- Base case defines when the recursion stops.
+- Recursive case calls the function with modified input to approach the base case.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+void printHello(int n) {
+
+    // Base case
+    if (n <= 0)
+        return;
+
+    cout << "Hello" << endl;
+
+    // Recursive case
+    printHello(n - 1);
+}
+
+int main() {
+    printHello(5);
+    return 0;
+}
+//Output
+Hello
+Hello
+Hello
+Hello
+Hello
+```
+
+Each active function call typically has a stack frame that stores information such as its parameters and where execution resumes when it returns.
+
+### **Applications of Recursion**
+
+- Tree traversal and depth-first search.
+- Divide-and-conquer algorithms such as binary search, merge sort, and quicksort.
+- Backtracking problems such as generating permutations or solving N-Queens.
+
+### **Limitations of Recursion**
+
+- Function calls may introduce additional execution overhead.
+- Deep recursion may consume significant stack memory.
+- Excessive recursion depth or an incorrect base case may cause stack overflow.
+- Complex recursive calls can be difficult to debug.
+
 # Range based for loops in C++
 
 Range-based loops provide an easier way to traverse containers like vectors, arrays, maps, etc., without using indices or iterators.
@@ -125,7 +175,7 @@ for (int value : v) {
 
 ### 2. With Reference (`&`)
 
-```
+```cpp
 for (int &value : v) {
     value++;
 }
@@ -137,7 +187,7 @@ for (int &value : v) {
 
 ### 3. With Constant Reference
 
-```
+```cpp
 for (const int &value : v) {
     cout << value << " ";
 }
@@ -167,7 +217,7 @@ A map stores elements as key-value pairs.
 
 ### 1. Range-Based Loop
 
-```
+```cpp
 for (auto &itr : mp) {
     cout << itr.first << " " << itr.second;
 }
@@ -180,7 +230,7 @@ for (auto &itr : mp) {
 
 **Example:**
 
-```
+```cpp
 for (auto &itr : mp) {
     itr.second++;  // Modifies original map
 }
